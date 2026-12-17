@@ -1,0 +1,17 @@
+{
+  "resume": "Built and tested Python REST APIs for a university library using FastAPI, SQL and PostgreSQL. Packaged services with Docker and used Git for code reviews. Created an internal React dashboard.",
+  "jobs": [
+    {"role":"Mobile","rating":0,"text":"Design and release iOS apps using Swift and SwiftUI."},
+    {"role":"Infrastructure","rating":2,"text":"Build Docker images, manage Kubernetes clusters on AWS, and improve CI/CD for services."},
+    {"role":"Internal tools","rating":4,"text":"Build internal tools and web services in Python. Create React dashboards backed by PostgreSQL."},
+    {"role":"Designer","rating":0,"text":"Design layouts, prototype new interfaces and run user research in Figma."},
+    {"role":"Business intelligence","rating":2,"text":"Use SQL to create Tableau reports and answer business questions."},
+    {"role":"Controls","rating":0,"text":"Implement embedded controls in C++ and test real-time hardware."},
+    {"role":"Web services","rating":4,"text":"Develop Python REST APIs with FastAPI, write tests and model relational data in PostgreSQL."},
+    {"role":"Product","rating":1,"text":"Interview customers and coordinate product launches. Knowledge of Git is a plus."},
+    {"role":"Platform","rating":3,"text":"Test HTTP endpoints, write Python services and optimize database queries. Use SQL, Docker and Git."},
+    {"role":"Frontend","rating":2,"text":"Build accessible React components using TypeScript and CSS."},
+    {"role":"Storage","rating":3,"text":"Create backend services that store book records. Manage relational databases and query performance using SQL and Python."},
+    {"role":"Security operations","rating":1,"text":"Triage alerts in a Linux environment and automate reporting with Bash."}
+  ]
+}

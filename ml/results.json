@@ -1,0 +1,38 @@
+{
+  "score": {
+    "precision@3": 0.667,
+    "ndcg@3": 0.797,
+    "top": [
+      "Internal tools",
+      "Web services",
+      "Product"
+    ]
+  },
+  "tfidf": {
+    "precision@3": 1.0,
+    "ndcg@3": 1.0,
+    "top": [
+      "Web services",
+      "Internal tools",
+      "Platform"
+    ]
+  },
+  "semantic": {
+    "precision@3": 0.667,
+    "ndcg@3": 0.938,
+    "top": [
+      "Internal tools",
+      "Web services",
+      "Frontend"
+    ]
+  },
+  "hybrid": {
+    "precision@3": 1.0,
+    "ndcg@3": 1.0,
+    "top": [
+      "Internal tools",
+      "Web services",
+      "Platform"
+    ]
+  }
+}
