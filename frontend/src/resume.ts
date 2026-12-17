@@ -15,10 +15,15 @@ async function request(options: RequestInit): Promise<Response> {
 }
 
 export async function loadResume(signal: AbortSignal): Promise<Resume | null> {
+  if (import.meta.env.MODE === 'demo') return (await import('./demo/session')).resume
   return (await request({ signal, cache: 'no-store' })).json()
 }
 
 export async function uploadResume(file: File): Promise<Resume> {
+  if (import.meta.env.MODE === 'demo') {
+    const text = await (await import('./demo/documents')).read(file)
+    return (await import('./demo/session')).replace(file, text)!
+  }
   const body = new FormData()
   body.append('file', file)
   // The browser generates the multipart boundary and Content-Type together.
@@ -26,5 +31,9 @@ export async function uploadResume(file: File): Promise<Resume> {
 }
 
 export async function removeResume() {
+  if (import.meta.env.MODE === 'demo') {
+    (await import('./demo/session')).replace(null)
+    return
+  }
   await request({ method: 'DELETE' })
 }

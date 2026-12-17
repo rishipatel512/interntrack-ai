@@ -361,3 +361,20 @@ td a.score {
 .coach {
   margin-top: 16px;
 }
+
+.demo-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 4%;
+  background: #e4ebff;
+  color: #294490;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.demo-banner strong { margin-right: 12px; }
+.demo-banner button { flex-shrink: 0; font-size: 13px; height: 32px; }
+@media (max-width: 700px) {
+  .demo-banner span { display: block; }
+}

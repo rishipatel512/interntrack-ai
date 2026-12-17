@@ -44,6 +44,7 @@ function isApplication(item: unknown): item is Application {
 }
 
 export async function getApplications(signal: AbortSignal): Promise<Application[]> {
+  if (import.meta.env.MODE === 'demo') return (await import('./demo/session')).list()
   const response = await fetch('/api/applications', { signal })
   if (!response.ok) throw new Error('Check that FastAPI is running on port 8000.')
 
@@ -65,15 +66,18 @@ export const statuses = [
   'Withdrawn',
 ]
 
-export function createApplication(input: NewApplication) {
+export async function createApplication(input: NewApplication) {
+  if (import.meta.env.MODE === 'demo') return (await import('./demo/session')).save(input)
   return saveApplication('/api/applications', 'POST', input)
 }
 
-export function updateApplication(id: number, changes: Partial<NewApplication>) {
+export async function updateApplication(id: number, changes: Partial<NewApplication>) {
+  if (import.meta.env.MODE === 'demo') return (await import('./demo/session')).save(changes, id)
   return saveApplication(`/api/applications/${id}`, 'PATCH', changes)
 }
 
 export async function deleteApplication(id: number) {
+  if (import.meta.env.MODE === 'demo') return (await import('./demo/session')).remove(id)
   const response = await fetch(`/api/applications/${id}`, { method: 'DELETE' })
   if (response.status === 404) throw new Error('Application no longer exists. Close and refresh.')
   if (!response.ok) throw new Error('Could not delete. Check the connection and try again.')

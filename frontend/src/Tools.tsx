@@ -15,7 +15,8 @@ const methodKeys = Object.keys(methods) as Method[]
 const keyFor = (job: Application) => job.company + ' · ' + job.position
 
 export function Ranking() {
-  const { jobs, setJobs, ranking, status } = useJobs(true)
+  const [model, setModel] = useState(false)
+  const { jobs, setJobs, ranking, status } = useJobs(true, model)
   const [method, setMethod] = useState<Method>('hybrid')
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
@@ -36,13 +37,23 @@ export function Ranking() {
     <main className="wrap feature">
       <h1>Rank jobs</h1>
       <p>Compare saved job descriptions against your current résumé. Higher values rank first.</p>
+      {import.meta.env.MODE === 'demo' && ranking.has_resume && ranking.results.length > 0 && (
+        <p aria-live="polite">
+          {model
+            ? status || (ranking.results[0].semantic === null ? 'Running MiniLM in this browser…' : 'MiniLM is running locally in this tab.')
+            : 'Select MiniLM to download the model and runtime (about 38 MB) and compare meaning in your browser.'}
+        </p>
+      )}
       <div className="method-tabs">
         {methodKeys.map((key) => (
           <button
             key={key}
             aria-pressed={key === method}
             className={key === method ? 'primary' : ''}
-            onClick={() => setMethod(key)}
+            onClick={() => {
+              if (import.meta.env.MODE === 'demo' && key === 'semantic') setModel(true)
+              setMethod(key)
+            }}
           >
             {methods[key]}
           </button>
@@ -297,7 +308,7 @@ export function Reminders({
   applications: Application[]
   full?: boolean
 }) {
-  const [enabled, setEnabled] = useState(localStorage.getItem('alerts') === 'yes')
+  const [enabled, setEnabled] = useState(import.meta.env.MODE !== 'demo' && localStorage.getItem('alerts') === 'yes')
   const [note, setNote] = useState('')
   const events = eventsFor(applications).filter(
     (item) => item.days >= 0 && (full || item.days <= 7),
@@ -329,7 +340,8 @@ export function Reminders({
         <Bell size={18} />
         {full ? 'Deadline reminders' : 'Next 7 days'}
       </h2>
-      {full && (
+      {full && import.meta.env.MODE === 'demo' && <p>Download a calendar event to set a one-day reminder.</p>}
+      {full && import.meta.env.MODE !== 'demo' && (
         <>
           <p>
             Set deadlines for Saved roles and dates for Interviews. Browser alerts run on Dashboard

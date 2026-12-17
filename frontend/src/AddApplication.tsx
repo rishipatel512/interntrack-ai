@@ -8,6 +8,7 @@ import {
   type Application,
 } from './applications'
 import type { RowAction } from './ApplicationActions'
+import { Link } from 'react-router-dom'
 import { CompanyMark } from './Artwork'
 
 type AddProps = {
@@ -137,7 +138,7 @@ function Details({ application }: { application: Application }) {
       <dd>{application.interview_date ?? 'Unscheduled'}</dd>
       <dt>Match details</dt>
       <dd>
-        <a href={`/matcher?id=${application.id}`}>Open Job Matcher</a>
+        <Link to={`/matcher?id=${application.id}`}>Open Job Matcher</Link>
       </dd>
       <dt>Job URL</dt>
       <dd>

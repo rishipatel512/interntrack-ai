@@ -11,7 +11,7 @@ import { getApplications, statuses, type Application } from './applications'
 import { CompanyMark, Illustration } from './Artwork'
 import { AddApplication, ApplicationDialog } from './AddApplication'
 import { ApplicationActions, type RowAction } from './ApplicationActions'
-import { Link, BrowserRouter, NavLink, Navigate, Route, Routes } from 'react-router-dom'
+import { Link, BrowserRouter, HashRouter, NavLink, Navigate, Route, Routes } from 'react-router-dom'
 import { BriefcaseBusiness, FileText, LayoutDashboard } from 'lucide-react'
 import { ResumePage } from './ResumePage'
 import './App.css'
@@ -283,7 +283,9 @@ function Dashboard({ listOnly = false }: { listOnly?: boolean }) {
             <p>
               {listOnly
                 ? 'Manage your saved roles and track each application.'
-                : 'Your internship search at a glance.'}
+                : import.meta.env.MODE === 'demo'
+                  ? 'Select a match score to explore skills and gaps.'
+                  : 'Your internship search at a glance.'}
             </p>
           </div>
           <AddApplication disabled={loading || Boolean(error)} onSaved={handleSaved} />
@@ -314,9 +316,11 @@ function Dashboard({ listOnly = false }: { listOnly?: boolean }) {
   )
 }
 
+const Router = import.meta.env.MODE === 'demo' ? HashRouter : BrowserRouter
+
 function App() {
   return (
-    <BrowserRouter>
+    <Router>
       <div className="workspace">
         <aside className="sidebar">
           <div className="brand">
@@ -357,6 +361,20 @@ function App() {
           </nav>
         </aside>
         <div className="page">
+          {import.meta.env.MODE === 'demo' && (
+            <section className="demo-banner" aria-label="Interactive demo">
+              <div>
+                <strong>Interactive demo</strong>
+                <span>Sample data · Changes stay in this tab until reload.</span>
+              </div>
+              <button onClick={() => {
+                if (window.confirm('Discard all changes and restore the sample data?')) {
+                  window.history.replaceState(null, '', import.meta.env.BASE_URL)
+                  window.location.reload()
+                }
+              }}>Reset demo</button>
+            </section>
+          )}
           <Routes>
             <Route path="/" element={<Dashboard />} />
             <Route path="/applications" element={<Dashboard listOnly />} />
@@ -369,7 +387,7 @@ function App() {
           </Routes>
         </div>
       </div>
-    </BrowserRouter>
+    </Router>
   )
 }
 

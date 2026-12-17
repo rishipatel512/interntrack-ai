@@ -99,8 +99,9 @@ function Report({ data }: { data: Match }) {
           prediction.
         </p>
         <p>
-          TF-IDF cosine {data.tfidf?.toFixed(3) ?? 'unavailable'} · MiniLM cosine{' '}
-          {data.semantic?.toFixed(3) ?? 'unavailable'}
+          TF-IDF cosine {data.tfidf?.toFixed(3) ?? 'unavailable'} · {import.meta.env.MODE === 'demo'
+            ? <Link to="/ranking">Run MiniLM in Rank jobs</Link>
+            : 'MiniLM cosine ' + (data.semantic?.toFixed(3) ?? 'unavailable')}
         </p>
         <p>
           TF-IDF measures shared wording. MiniLM compares meaning. Compare all saved descriptions in

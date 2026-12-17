@@ -260,7 +260,7 @@ export function ResumePage() {
                       <strong>{resume.filename}</strong>
                       <p>
                         <Check size={15} />
-                        Saved locally · {resume.text.split(/\s+/).length} words
+                        {import.meta.env.MODE === 'demo' ? 'In this tab' : 'Saved locally'} · {resume.text.split(/\s+/).length} words
                       </p>
                     </div>
                     <button onClick={() => input.current?.click()}>
@@ -287,7 +287,9 @@ export function ResumePage() {
             )}
             <p className="privacy">
               <LockKeyhole size={15} />
-              Only the filename, extracted text and skills are saved in your tracker.
+              {import.meta.env.MODE === 'demo'
+                ? 'Files are read in this tab only. Use a sample document without personal details.'
+                : 'Only the filename, extracted text and skills are saved in your tracker.'}
             </p>
             {resume ? (
               <Results key={resume.filename + resume.text.length} resume={resume} />

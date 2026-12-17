@@ -1,5 +1,9 @@
 # InternTrack AI
 
+**[Launch the interactive demo](https://rishipatel512.github.io/interntrack-ai/)** · No login or installation required.
+
+Select a dashboard score to see skill gaps. Under **Rank jobs**, choose **MiniLM** to compare semantic and keyword rankings. Try changing a status, importing a sample document or practicing for an interview. **Reset demo** restores the examples.
+
 A personal internship tracker that explains how well a résumé covers a job description. Import a posting, see which skills are mentioned in both documents, and compare roles using keywords and local sentence embeddings.
 
 **Stack** · React, TypeScript, FastAPI, SQLAlchemy, SQLite or PostgreSQL, scikit-learn, MiniLM via ONNX Runtime, Docker Compose
@@ -18,6 +22,14 @@ Upload your own text-based PDF or DOCX under **My Résumé**. Paste job descript
 - **Job Matcher and Rank jobs** — Inspect matching and missing skills, compare four rankers and record relevance judgments.
 - **Interview prep** — Practice role-specific questions with short answer guides.
 - **Analytics** — Review current stages and repeated skill gaps. Export reminders to a calendar or enable browser alerts.
+
+## How the public demo works
+
+The portfolio demo uses the React interface and a browser-only data layer in [frontend/src/demo](frontend/src/demo). Each page load starts with four illustrative jobs and a synthetic résumé. Files are read in memory with PDF.js or a DOCX text extractor. Use sample documents. Reloading or closing the tab discards edits. The demo has no shared database, external coaching, analytics trackers or system notifications. Calendar downloads remain on the device. GitHub Pages handles normal website requests.
+
+Skill coverage uses the same catalog as the Python backend. Browser TF-IDF uses a shorter stop list. The optional [quantized MiniLM](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) and WebAssembly runtime load on demand in Rank jobs (about 38 MB). Scores can differ slightly from the local Python implementation. Hybrid rescales the other components until MiniLM runs.
+
+On a push to main, [GitHub Actions](.github/workflows/checks.yml) runs the tests and builds, verifies public model checksums and publishes only the demo build directory. To preview the demo locally, run `npm ci`, `npm run build:demo`, then `npm run preview -- --mode demo` in frontend with Node 24 and Python 3.12 installed. Open the printed URL under `/interntrack-ai/`.
 
 ## Local setup
 
@@ -75,7 +87,7 @@ Tests use temporary databases. The GitHub Actions workflow runs backend tests, l
 
 ## Privacy and limits
 
-- This is a single-profile local app. Keep development servers on loopback. Optional HTTP Basic authentication protects the API when TRACKER_PASSWORD is set. Do not expose it on the open internet. There is no per-user isolation.
+- The FastAPI edition is a single-profile local app. Keep development servers on loopback. Optional HTTP Basic authentication protects the API when TRACKER_PASSWORD is set. Do not expose it on the open internet. There is no per-user isolation.
 - The database includes extracted text and job details in plaintext. Uploaded files are parsed without saving originals. Keep the database and any personal data outside version control.
 - Upload limits are 5 MB, 20 PDF pages and 30,000 characters per job. Image-only scans need OCR first. Skill extraction can miss unfamiliar names or include ambiguous terms.
 - Browser reminders need permission and an open Dashboard or Analytics page. A calendar download contains one all-day event with a one-day alarm. Import it into a calendar that supports alerts. No email is sent.

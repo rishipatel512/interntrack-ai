@@ -28,13 +28,17 @@ async function request<T>(url: string, options?: RequestInit): Promise<T> {
   return data
 }
 
-export function importJob(file: File) {
+export async function importJob(file: File) {
+  if (import.meta.env.MODE === 'demo') {
+    return { job_description: await (await import('./demo/documents')).read(file, true) }
+  }
   const body = new FormData()
   body.append('file', file)
   return request<{ job_description: string }>('jobs/import', { method: 'POST', body })
 }
 
-export function matchJob(description: string, demo = false) {
+export async function matchJob(description: string, demo = false) {
+  if (import.meta.env.MODE === 'demo') return (await import('./demo/session')).match(description, demo, false)
   return request<Match>('match', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -42,7 +46,12 @@ export function matchJob(description: string, demo = false) {
   })
 }
 
-export function useJobs(rank = false) {
+async function getRanking(signal: AbortSignal, model: boolean): Promise<RankingData> {
+  if (import.meta.env.MODE === 'demo') return (await import('./demo/session')).rank(model)
+  return request<RankingData>('ranking', { signal })
+}
+
+export function useJobs(rank = false, model = false) {
   const [jobs, setJobs] = useState<Application[]>([])
   const [ranking, setRanking] = useState<RankingData | null>(null)
   const [status, setStatus] = useState('Loading…')
@@ -51,7 +60,7 @@ export function useJobs(rank = false) {
     const signal = controller.signal
     Promise.all([
       getApplications(signal),
-      rank ? request<RankingData>('ranking', { signal }) : null,
+      rank ? getRanking(signal, model) : null,
     ])
       .then(([items, data]) => {
         if (signal.aborted) return
@@ -63,11 +72,12 @@ export function useJobs(rank = false) {
         if (!signal.aborted) setStatus(err.message)
       })
     return () => controller.abort()
-  }, [rank])
+  }, [rank, model])
   return { jobs, setJobs, ranking, status }
 }
 
-export function requestCoaching({ matched, missing }: Match) {
+export async function requestCoaching({ matched, missing }: Match) {
+  if (import.meta.env.MODE === 'demo') throw new Error('Online coaching is disabled.')
   return request<{ text: string }>('coach', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
